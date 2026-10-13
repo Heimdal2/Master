@@ -1,0 +1,60 @@
+\subsection{Nervemodell}
+Vi går gjennom forskjellige tilnærminger til ovennevnte bifiltrasjoner og noen originale nervekonstruksjoner med potensiale for tilnærming. I \cite{lesnick2024} betrakter forfatter en nervemodell til oppdeling-bifiltrasjon.
+
+Før vi kan begynne definisjonen på denne modellen trenger vi en kategori.
+
+\begin{definisjon}
+    Kategorien av overdekkinger $\Cov$ er består av følgende data
+    \begin{itemize}
+        \item \textbf{Objekter}: Par $(X,U)$ hvor $X$ er et topologisk rom og $U$ en overdekking av $X$.
+        \item \textbf{Morfier}: $(f,\p): (X,U)\to (Y,V)$ hvor $f: X\to Y$ er en kontinuerlig. Hvis vi lar $U = \{U_a\}_{a\in A}$ og $V = \{V_b\}_{b\in B}$ for to indeksmengder $A$ og $B$ er $\p: U\to V$ gitt ved en funksjon $\p: A\to B$ slik at $f(U_a)\subseteq V_{\p(a)}$
+    \end{itemize}
+\end{definisjon}
+
+Med denne kategorien blir nerven av en overdekking en funktor $\Nrv:\Cov\to\Top$ ved $\Nrv(X,U) = |N(U)|$
+
+\begin{teorem}
+    $\Nrv:\Cov\to\Top$ er en funktor
+\end{teorem}
+\bevis{
+    Velg en morfi $(f,\p): (X,U)\to (Y,V)$, vi viser at $\p$ gir en simplisiell avbilding $N(U)\to N(V)$ og så passerer vi videre til geometrisk realisering. La $\{a_1,\dots,a_n\}\in N(U)$ altså $U_{a_1}\cap\dots\cap U_{a_n}\neq\emptyset$, vi viser at $\{\p(a_1),\dots,\p(a_n)\}\in N(V)$ eller ekvivalent at $V_{\p(a_1)}\cap\dots\cap V_{\p(a_n)}\neq\emptyset$. Dette følger av følgende inklusjoner
+    \[\emptyset\neq f(U_{a_1}\cap\dots\cap U_{a_n})\subseteq f(U_{a_1})\cap\dots\cap f(U_{a_n})\]
+    Fra definisjonen av $(f,\p)$ har vi da inklusjonen
+    \[f(U_{a_1})\cap\dots\cap f(U_{a_n})\subseteq V_{\p(a_1)}\cap\dots\cap V_{\p(a_n)}.\]
+    Fra disse inklusjonene får vi at $V_{\p(a_1)}\cap\dots\cap V_{\p(a_n)}\neq\emptyset$
+}
+
+Gitt en partielt ordnet mengde $P$ lar vi $\Fcal: P\to\Simp$ være en filtrasjon. Vi velger en velordning på hjørnemengden til $\colim \Fcal$ og lar $\Sigma$ være simplekser i $\colim\Fcal$ som er fasetter i $\Fcal_t$ for en $t\in P$. Vi lar $\Sigma_t\subseteq\Sigma$ være delmengden av fasetter i $\Fcal_t$. Gitt $t\leq t'$ har vi en avbilding $\Sigma_{t\to t'}: \Sigma_t\to\Sigma_{t'}$ som sender $\sigma\in\Sigma_t$ til det leksikografisk minste simplekset i $\Sigma_{t'}$ som inneholder $\sigma$. Samlingene $\{\Sigma_t\}_{t\in P}$ og $\{\Sigma_{t\to t'}\}_{t\leq t'}$ gir en overdekking av $\Fcal$. Denne overdekkingen induserer en overdekking $\Ucal^f: [0,\infty]^\op\times P\to\Cov$ av $\Bcal_\bullet^f\Fcal_\bullet$. I artikkelen er $\Ucal^f$ defineres som
+\[\Ucal^f_{s,t} = \bset{\Bcal_s^f\bsigma}{\sigma\in\Sigma_t}\]
+Vi lar $\Ncal^f_\bullet\Fcal_\bullet = \Nrv\circ\Ucal^f$. Dette gir følgende resultat
+
+\begin{proposisjon}\label{Prop:NFheqBF}
+    Gitt en ordensbevarende filtrasjonsfunksjon $f$ på en filtrasjon $\Fcal: P\to\Simp$, da er $\Ncal^f\Fcal \simeq\Bcal^f\Fcal$.
+\end{proposisjon}
+
+Forfatter bruker følgende lemmaer for å bevise proposisjon \ref{Prop:NFheqBF}
+
+\begin{lemma}\label{Lem:KontraktFilt}
+    La $\Delta$ være et simpleks ansett som et simplisielt kompleks og la $f$ være en ordensbevarende filtrasjonsfunksjon på $\Delta$. For enhver $s\in[0,\infty]$ er $\Bcal_s^f\Delta$ kontraktibel.
+\end{lemma}
+\bevis{
+Merk at $\Bcal_s^f\Delta = \Ocal(\Delta_s^f)$. La $\Sigma$ være fassetten i $\Delta$. Hvis $f(\sigma)\geq s$, da er $\sigma\in\Delta_s^f$ største elementet i $\Delta_s^f$ som gir at $\Bcal_s^f\Delta$ er kontraktibel. Hvis $f(\sigma)<s$ da er $f(\tau)\leq f(\sigma)<s$ for enhver $\tau\in\Delta$, dermed er $\Delta_s^f=\emptyset$.
+}
+
+\begin{lemma}\label{Lem:SubdivSnitt}
+    La $K$ være et simplisielt kompleks, $f$ en filtrasjonsfunksjon på $K$ og $\{\sigma_i\}$ være en samling av simplekser i $K$. Da er
+    \[\bigcap_i\Bcal_s^f\bar\sigma_i = \Bcal_s^f\bigcap_i\bar\sigma_i\]
+\end{lemma}
+\bevis{
+    Dette følger av lemma \ref{Lem:OrdSnitt} og de partielt ordenede mengdene $\{(\bsigma_i)_s^f\}$ som gir $\Ocal((\bsigma_i)_s^f) = \Bcal_s^f\bsigma_i$.
+}
+
+Disse lemmaene gir følgende bevis på proposisjon \ref{Prop:NFheqBF}
+
+\begin{proof}[bevis på proposisjon \ref{Prop:NFheqBF}]
+    Følgende bevis er hentet fra \cite{lesnick2024} med en generalisering for enhver ordensbevarende filtrasjonsfunksjon $f$ på $\Fcal$. Vi viser at overdekkingen $\Ucal^f$ diskuterert over er god. Gitt en $(s,t)\in [0,\infty]^\op\times P$ og en endelig $U\subseteq\Ucal^f_{s,t}$ viser vi at snittet av mengder i $U$ er tom eller kontraktibel. Anta at snittet ikke er tomt. La $U = \{U_1,\dots,U_n\}$, vi lar
+    \[\bar U = \bigcap_{i=1}^nU_i\]
+    en $U_i\in U$ er på formen $\Bcal_s^f\bsigma_i$, dermed får vi
+    \[\bigcap_{i=1}^n\Bcal_s^f\bsigma_i \stackrel{\ref{Lem:SubdivSnitt}}{=} \Bcal_s^f\bigcap_{i=1}^n\bsigma\]
+    Et snitt av simplekser er et simpleks og ved lemma \ref{Lem:KontraktFilt} er $\Bcal_s^f\Delta$ alltid kontraktibel for enhver $s\in [0,\infty]$.
+\end{proof}

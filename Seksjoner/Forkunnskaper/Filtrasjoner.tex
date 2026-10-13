@@ -1,0 +1,52 @@
+\subsection{Filtrasjoner}
+I denne delseksjonen går vi igjennom den generelle definisjonen på
+en filtrasjon. Filtrasjoner er sentrale objekter i topologisk
+dataanalyse. Filtrasjoner gir en måte å diskutere felles
+egenskaper til konstruksjoner som \Cech- og Rips-filtrasjoner og
+hovedfiltrasjonene som diskuteres i avhandlingen kalt
+oppdeling-bifiltrasjoner (seksjon \ref{Sek:OppBif}).
+
+\begin{definisjon}\label{Def:Filtrasjon}
+  La $P$ være en partielt ordnet mengde sitt på som en kategori og
+  la $\Ccal$ være en kategori. En filtrasjon i $\Ccal$ er en
+  funktor $\Fcal: P\to \Ccal$. Gitt at $p\leq q$ i $P$ har vi en
+  morfi skrevet $\Fcal_{p\to q}:\Fcal_p\to\Fcal_q$, disse morfiene
+  kaller vi for forbindelsesmorfiene til $\Fcal$.
+\end{definisjon}
+
+Her får vi en veldig generell definisjon på hva en filtrasjon er,
+men vi kommer helst til å møte på filtrasjoner i $\Top$ eller
+$\Simp$. I disse spesifikke tilfellene er forbindelsesmorfiene
+inklusjonsavbildinger.
+
+\begin{definisjon}\label{Def:Innfletting}
+  La $\Fcal: P\to\Ccal$ og $\Gcal: Q\to\Ccal$ være to
+  filtrasjoner. Gitt ordensbevarende avbildinger $\alpha: P\to Q$
+  og $\beta: Q\to P$, sier vi at $\Fcal$ og $\Gcal$ er
+  $(\alpha,\beta)$-innflettet hvis vi har naturlige
+  transformasjoner gitt ved $f_p:\Fcal_p\to\Gcal_{\alpha(p)}$ og
+  $g_q:\Gcal_q\to\Fcal_{\beta(q)}$, for fiksert $p\in P$ og $q\in
+  Q$, slik at følgende diagrammer kommuterer
+  \[\begin{tikzcd}
+	{\Fcal_p} && {\Fcal_{\beta\alpha(p)}} \\
+	\\
+	& {\Gcal_{\alpha(p)}}
+	\arrow["{\Fcal_{p\to\beta\alpha(p)}}", from=1-1, to=1-3]
+	\arrow["{f_p}"', from=1-1, to=3-2]
+	\arrow["{g_{\alpha(p)}}"', from=3-2, to=1-3]
+\end{tikzcd}
+  \qquad
+  \begin{tikzcd}
+	{\Gcal_q} && {\Gcal_{\alpha\beta(q)}} \\
+	\\
+	& {\Fcal_{\beta(q)}}
+	\arrow["{\Gcal_{q\to\alpha\beta(q)}}", from=1-1, to=1-3]
+	\arrow["{g_q}"', from=1-1, to=3-2]
+	\arrow["{f_{\beta(q)}}"', from=3-2, to=1-3]
+\end{tikzcd}\]
+\end{definisjon}
+
+To filtrasjoner $\Fcal: P\to \Ccal$ og $\Gcal: Q\to\Ccal$ i en
+simplisielt beriket kategori sies å være
+$(\alpha,\beta)$-homotopi innflettet hvis de er
+$(\alpha,\beta)$-innflettet i homotopikategorien $\Ho(\Ccal)$.

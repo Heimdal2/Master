@@ -1,0 +1,85 @@
+\subsection{Unionkonstruksjon}
+Vi diskuterer nå en original konstruksjon som benytter unioner av simplekser.
+\begin{definisjon}
+    La $K$ være et simplisielt kompleks $f$ en filtrasjonsfunksjon på $K$. For en $s\in[0,\infty]$ lar vi $\Ucal_s^fK = \bset{\Sigma\subseteq K}{\text{$f(\sigma)\geq s$ for enhver $\sigma\in\Sigma$ og $\bigcup_{\sigma\in\Sigma}\sigma\in K$}}$.
+\end{definisjon}
+
+På samme måte som i \ref{def:oppdeling_Bifilt} kan vi, gitt en filtrasjon $F_\bullet:P\to\Simp$ la $f$ være en filtrasjonsfunksjon på $\colim F$ som gir en bifiltrasjon $\Ucal_\bullet^fF_\bullet:[0,\infty]^\op\times P\to\Simp$
+
+\begin{lemma}\label{Lem:URLem1}
+    Gitt en pomengde $P$ og overdekking $U = \{U_p\}_{p\in P}$ der $U_p = \bset{x\in P}{x\leq p}$ er $N(U)\simeq\Ocal(P)$ slik at $U_{p_1}\cap\dots\cap U_{p_n} = U_{p_1\wedge\dots\wedge p_n}$ eller tom. Da er $\Ocal(P)\simeq N(\Ucal)$
+\end{lemma}
+\bevis{
+    Vi har overdekkingen $\Ocal(\Ucal) = \{\Ocal(U_p)\}_{p\in P}$ av $\Ocal(P)$ og vi viser at $\Ocal(\Ucal)$ er en god overdekking. Gitt en samling $\{\Ocal(U_{p_1}),\dots,\Ocal(U_{p_n})\}$ viser vi at snittet $\Ocal(U_{p_1})\cap\dots\cap\Ocal(U_{p_n})$ er enten tom eller kontraktibel. Vi får at $\Ocal(U_{p_1})\cap\dots\cap\Ocal(U_{p_n}) = \Ocal(U_{p_1}\cap\dots\cap U_{p_n})$. Hvis vi antar at $U_{p_1}\cap\dots\cap U_{p_n} \neq \emptyset$, får vi $\Ocal(U_{p_1\wedge\dots\wedge p_n})$. Pomengden $U_{p_1\wedge\dots\wedge p_n}$ har $p_1\wedge\dots\wedge p_n$ som største element, dermed er ordenskomplekset kontraktibel. Ved nervelemmaet er $N(\Ucal)\simeq \Ocal(P)$.
+}
+
+\begin{lemma}\label{Lem:Kontig}
+    Gitt to avbildinger $f,g: K\to L$ av simplisielle komplekser $K$ og $L$. Hvis for enhver $\sigma\in K$, så er $f(\sigma)\cup g(\sigma)\in L$, da er $|f|\simeq |g|$.
+\end{lemma}
+Beviset er hentet fra \cite{McCleary2006-cu} proposisjon 10.20.
+\bevis{
+Gitt en $\sigma\in K$ med $\dim\sigma = n$, vi assosierer $\sigma$ med det geometriske $n$-simplekset $\Delta^n$. Velg en $\pb\in\intT\Delta^n$ da ligger $|f|(\pb)$ og $|g|(\pb)$ er begge i simplekset gitt ved $f(\sigma)\cup g(\sigma)$. Siden dette simplekset er nullhomotop kan vi bruke en rettlinjehomotopi $H_\sigma(\pb,t) = (1-t)|f|(\pb)+t|g|(\pb)$. Vi kan deretter bruke limelemmaet til å samle alle $\{H_\sigma\}_{\sigma\in K}$ for å få en homotopi $H: |K|\times I\to |L|$.
+}
+
+\begin{teorem}
+    Gitt et simplisielt kompleks $K$ og en ordensbevarende filtrasjonsfunksjon $f$ på $K$, da er $B^f_sK\simeq\Ucal_s^fK$.
+\end{teorem}
+\bevis{
+La $K^f_s = \bset{\sigma\in K}{f(\sigma)\geq k}$, vi kan dekke $K^f_s$ med nedmengdene $U_\sigma = \bset{\tau\in K^f_s}{\tau\subseteq \sigma}$, vi kaller denne overdekkingen $U$. Vi viser at denne overdekkingen tilfredstiller kravet i \ref{Lem:URLem1}.
+
+La $\{U_{\sigma_1},\dots,U_{\sigma_n}\}\subseteq U$ da har vi at
+\[\tau\in U_{\sigma_1}\cap\dots\cap U_{\sigma_n}\iff \tau\subseteq\sigma_1\cap\dots\cap\sigma_n.\]
+Dermed er $U_{\sigma_1}\cap\dots\cap U_{\sigma_n} = U_{\sigma_1\cap\dots\cap\sigma_n}$. Dermed fra lemma \ref{Lem:URLem1} er $B^f_sK = \Ocal(K^f_s)\simeq N(U)$.
+
+Vi kan deretter betrakte overdekkingen $V = \{\Ucal^f_s\bsigma\}_{\sigma\in K^f_s}$. Denne overdekkingen er god siden et snitt av simplekser er et simpleks som er kontraktibelt. Ved lemma \ref{Lem:BorsukNerve} er $N(V)\simeq\Ucal_s^fK$. Det er dermed tilstrekkelig å vise at $N(U)\simeq N(V)$. Vi lar også $\p: K_s^f\to\Ucal_s^fK$ ved $\sigma\mapsto U_\sigma$. Dette er en veldefinert avbilding. 
+
+La $\sigma\in K_s^f$, da er $f(\tau)\geq s$ for enhver $\tau\in U_\sigma$ og siden $\tau\subseteq\sigma$ og at $f$ er dekkende har vi at $f(\sigma)\geq s$, dermed er $\sigma\in U_\sigma$ som gir at $\bigcup_{\tau\in U_\sigma}\tau = \sigma\in K$.
+
+La $\psi: \Ucal_s^fK\to K_s^f$ sende $\Sigma\mapsto\bigcup_{\sigma\in\Sigma}\sigma$. Gitt en $\tau\in\Sigma$ er $f(\tau)\geq s$ og $\tau\subseteq \bigcup_{\sigma\in\Sigma}\sigma$, siden $f$ er dekkende er $f(\bigcup_{\sigma\in\Sigma}\sigma)\geq s$. Dermed holder vi oss inni $K_s^f$. 
+
+Vi viser at $\p$ og $\psi$ induserer simplsielle avbildinger ved lemma \ref{Lem:SimpAvbNerve} og så viser vi at de er homotopiekvivalenser ved lemma \ref{Lem:Kontig}.
+
+La $\{\sigma_1,\dots,\sigma_n\}\in N(U)$. Dette korresponderer til at snittet $S = U_{\sigma_1}\cap\dots\cap U_{\sigma_n}\neq\emptyset$. Vi må vise at $T = \bar{U}_{\sigma_1}\cap\dots\cap\bar{U}_{\sigma_n}\neq\emptyset$. Dette følger av at $\bar{U}_{\sigma_1}\cap\dots\cap\bar{U}_{\sigma_n} = \bar{S}$. Siden $S\neq\emptyset$, er $\bar{S}\neq\emptyset$. Dermed induserer $\p$ en simplisiell avbilding $\p: N(U)\to N(V)$. Nå viser vi at $\psi$ induserer en simplisiell avbilding.
+
+La $\{\Sigma_1,\dots,\Sigma_n\}\in N(V)$. Det korresponderer til at snittet 
+\[S = \bar\Sigma_1\cap\dots\cap\bar\Sigma_n\neq \emptyset.\]
+Vi må vise at $U_{\bigcup_{\sigma\in\Sigma_1}\sigma}\cap\dots\cap U_{\bigcup_{\sigma\in\Sigma_n}\sigma}\neq\emptyset$. Dette følger av at $\Sigma\subseteq U_{\bigcup_{\sigma\in\Sigma}\sigma}$.
+
+Nå viser vi at $\p$ og $\psi$ er homotopiekvivalenser. La $\{\sigma_1,\dots,\sigma_n\}\in N(U)$ da viser vi at $\psi\circ\p(\{\sigma_1,\dots,\sigma_n\})\cup\{\sigma_1,\dots,\sigma_n\})\in N(U)$.
+
+Vi har at 
+\[\p(\{\sigma_1,\dots,\sigma_n\})=\{U_{\sigma_1},\dots,U_{\sigma_n}\}\]
+og 
+\[\psi(\{U_{\sigma_1},\dots,U_{\sigma_n}\})=\set{\bigcup_{\sigma\in U_{\sigma_1}}\sigma,\dots,\bigcup_{\sigma\in U_{\sigma_n}}\sigma}.\]
+
+Siden $\sigma\in U_\sigma$ for enhver $\sigma\in K$ og $\sigma$ er største elementet i $U_\sigma$ har vi at
+\[\set{\bigcup_{\sigma\in U_{\sigma_1}}\sigma,\dots,\bigcup_{\sigma\in U_{\sigma_n}}\sigma} = \{\sigma_1,\dots,\sigma_n\}.\]
+Dermed blir unionen
+\[\{\sigma_1,\dots,\sigma_n\}\cup\{\sigma_1,\dots,\sigma_n\} = \{\sigma_1,\dots,\sigma_n\}\in N(U).\]
+Dette gir ved lemma \ref{Lem:Kontig} at $|\psi\circ \p|\simeq\id_{N(U)}$
+
+La nå $\{\Sigma_1,\dots,\Sigma_n\}\in N(V)$. Vi viser at $\p\circ \psi(\{\Sigma_1,\dots,\Sigma_n\})\cup\{\Sigma_1,\dots,\Sigma_n\}\in N(V)$.
+\[\psi(\{\Sigma_1,\dots,\Sigma_n\}) = \set{\bigcup_{\sigma\in\Sigma_1}\sigma,\dots,\bigcup_{\sigma\in\Sigma_n}\sigma}\]
+og
+\[\p\bp{\set{\bigcup_{\sigma\in\Sigma_1}\sigma,\dots,\bigcup_{\sigma\in\Sigma_n}\sigma}} = \set{U_{\bigcup_{\sigma\in\Sigma_1}\sigma},\dots,U_{\bigcup_{\sigma\in\Sigma_n}\sigma}}\]
+
+Dermed må vi vise at
+\[\set{\Sigma_1,\dots,\Sigma_n,U_{\bigcup_{\sigma\in\Sigma_1}\sigma},\dots,U_{\bigcup_{\sigma\in\Sigma_n}\sigma}}\in N(V).\]
+Altså må vi vise at snittet
+\[\bar\Sigma_1\cap\dots\cap\bar\Sigma_n\cap \bar U_{\bigcup_{\sigma\in\Sigma_1}\sigma}\cap\dots\cap\bar U_{\bigcup_{\sigma\in\Sigma_n}\sigma}\neq\emptyset.\]
+
+Dette følger igjen av at gitt simplekser $\sigma$ og $\tau$ i et simplisielt kompleks så er $\bar\sigma\cap\bar\tau=\overline{\sigma\cap\tau}$ og at $\Sigma\subseteq U_{\bigcup_{\sigma\in\Sigma}\in\sigma}$. Da reduseres snittet til
+\[\bar\Sigma_1\cap\dots\cap\bar\Sigma_n\neq\emptyset.\]
+Ved lemma \ref{Lem:Kontig} er $|\p\circ \psi|\simeq\id_{N(V)}$.
+}
+
+Betrakter vi kardinalitetsfiltreringen får vi følgende resultat
+
+\begin{teorem}
+    La $K$ være et simplisielt kompleks. For enhver $k\in\Nbb$ er $H_n(\Bcal_kK)\cong H_n(\Bcal_k\sk_{n+k+1}K)$
+\end{teorem}
+\bevis{
+Vi viser at $\Bcal_k\sk_{n+k+1}K$ er $n$-ekvivalent til $\Bcal_k K$. Dette gjør vi ved å vise at gitt en $\Sigma\in \Bcal_k K$ med $|\Sigma|\geq n+k+2$ så er de $i$-te homotopigruppene til $\Bcal_k\sk_{n+k+1}K\cup \Sigma$ isomorf med de $i$-te homotopigruppene til $\Bcal_kK$ for enhver $i\leq n$. Dette gjøres ved å vise at $\Bcal_k\sk_{n+k+1}\Delta^m$ er $n$-sammenhengende for $m\geq n+k+2$. Vi gjør dette ved å vise at $\Bcal_k\sk_{n+k+1}\Delta^m$ er EL-skallbart.
+Vi observerer at fjespomengen til $\Delta^m$ er et Boolsk gitter. Delmengden $(\sk_{n+k+1}\Delta^m)_{\geq k}$
+er da et trunkert Boolsk gitter. Dermed er $(\sk_{n+k+1}\Delta^m)_{\geq k}$. Lemma \ref{Lem:SkallSfære} gir at $\Ocal((\sk_{n+k+1}\Delta^m)_{\geq k})\simeq \Bcal_k\sk_{n+k+1}\Delta^m$ er homotopiekvivalent til en kilesum av sfærer med dimensjon lik $l((\sk_{n+k+1}\Delta^m)_{\geq k})-1$. I dette tilfellet er $l((\sk_{n+k+1}\Delta^m)_{\geq k}) = n+2$, dermed er dimensjonen på sfærene $n+1$ som betyr at $\Bcal_k\sk_{n+k+1}\Delta^m$ er $n$-sammenhengende.
+}

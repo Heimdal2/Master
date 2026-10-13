@@ -1,0 +1,24 @@
+\subsection{Simplisielle Komplekser}
+For å lage filtrasjoner av punktskyer må man assosiere et topologisk rom til hvert steg i filtrasjonen. Dermed er det nyttig å ha en kombinatorisk måte å lage topologiske rom på. Det er dette ideen om simplisielle komplekser gir oss.
+
+\begin{definisjon}
+    Et par $(V,K)$ av mengder hvor $K\subseteq P_0(V)$ er et (abstrakt) simplisielt kompleks hvis følgende holder:
+    \begin{itemize}
+        \item For enhver $v\in V$ så er $\{v\}\in K$.
+        \item For ethvert par $\sigma,\tau\in P(V)$, hvis $\sigma\subseteq\tau$ og $\tau\in K$ så er $\sigma\in K$.
+    \end{itemize}
+    Vi kaller $\sigma\in K$ et $n$-simpleks eller et $n$-dimensjonalt simpleks hvis $|\sigma| = n+1$, vi skriver også gjerne $\dim\sigma = n$
+\end{definisjon}
+
+En kan visualisere simplisielle komplekser ved å la dens $0$-simplekser være punkter, $1$-simplekser linjer mellom $0$-simpleksene, $2$-simplekser fylte trekanter mellom $1$-simplekser osv.
+
+\begin{figure}
+    \centering
+    \input{Seksjoner/Tikz/FigSKSimpKomp}
+    \caption{Her er en visualisering av det simplisielle komplekset $K = \{\{a\},\{b\},\{c\},\{d\},\{a,b\},\{a,c\},\{b,c\},\{b,d\},\{c,d\},\{a,b,c\}\}$}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{definisjon}
+    La $K$ være et simplisielt kompleks. Et simpleks $\sigma\in K$ er kalt en fasett av $K$ 
+\end{definisjon}

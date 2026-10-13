@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\node [label={[xshift=-0.5cm, yshift=-0.75cm]$a$}] (a) at (-1,0) {};
+\node [label={[xshift=0.5cm, yshift=-0.75cm]$b$}] (b) at (1,0) {};
+\node [label={[xshift=0.0cm, yshift=0.25cm]$c$}] (c) at (0,1.732) {};
+\node [label={[xshift=0.5cm, yshift=0.025cm]$d$}] (d) at (1.732,1.732) {};
+
+\filldraw [black] (a.center) circle (2pt);
+\filldraw [black] (b.center) circle (2pt);
+\filldraw [black] (c.center) circle (2pt);
+\filldraw [black] (d.center) circle (2pt);
+
+
+\draw[line width=1.5] (a.center) -- (b.center);
+\draw[line width=1.5] (a.center) -- (c.center);
+\draw[line width=1.5] (b.center) -- (c.center);
+\fill[opacity=0.25] (a.center) -- (b.center) -- (c.center);
+
+\draw[line width=1.5] (b.center) -- (d.center);
+\draw[line width=1.5] (c.center) -- (d.center);
+\end{tikzpicture}

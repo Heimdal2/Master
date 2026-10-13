@@ -1,0 +1,40 @@
+\begin{tikzpicture}
+\node [label={[xshift=-0.5cm, yshift=-0.75cm]$\{a\}$}] (a) at (-1,0) {};
+\node [label={[xshift=0.5cm, yshift=-0.75cm]$\{b\}$}] (b) at (1,0) {};
+\node [label={[xshift=0.0cm, yshift=-0.125cm]$\{c\}$}] (c) at (0, 1.732) {};
+\node [label={[xshift=0.5cm, yshift=-0.5cm]$\{d\}$}] (d) at (3, 1) {};
+
+\node [label={[xshift=0.0cm, yshift=-0.75cm]$\{a,b\}$}] (ab) at (0,0) {};
+\node [label={[xshift=-0.5cm, yshift=-0.125cm]$\{a,c\}$}] (ac) at (-0.5, 0.866) {};
+\node [label={[xshift=0.5cm, yshift=-0.125cm]$\{b,c\}$}] (bc) at (0.5, 0.866) {};
+\node [label={[xshift=0.5cm, yshift=-0.75cm]$\{b,d\}$}] (bd) at (2, 0.5) {};
+
+\node (abc) at (0, 0.577) {};
+
+\filldraw [black] (a.center) circle (2pt);
+\filldraw [black] (b.center) circle (2pt);
+\filldraw [black] (c.center) circle (2pt);
+\filldraw [black] (d.center) circle (2pt);
+
+\filldraw [black] (ab.center) circle (2pt);
+\filldraw [black] (ac.center) circle (2pt);
+\filldraw [black] (bc.center) circle (2pt);
+\filldraw [black] (bd.center) circle (2pt);
+
+\filldraw [black] (abc.center) circle (2pt);
+
+\draw[line width=1.5] (a.center) -- (b.center);
+\draw[line width=1.5] (a.center) -- (c.center);
+\draw[line width=1.5] (b.center) -- (c.center);
+\draw[line width=1.5] (b.center) -- (d.center);
+
+\draw[line width=1.5] (a.center) -- (abc.center);
+\draw[line width=1.5] (b.center) -- (abc.center);
+\draw[line width=1.5] (c.center) -- (abc.center);
+
+\draw[line width=1.5] (ab.center) -- (abc.center);
+\draw[line width=1.5] (ac.center) -- (abc.center);
+\draw[line width=1.5] (bc.center) -- (abc.center);
+
+\fill[opacity=0.25] (a.center) -- (b.center) -- (c.center);
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+Topologisk dataanalyse handler om å undersøke statistisk data ved hjelp av topologiske verktøy. Dette gjør vi på en rekke måter (\cite{wasserman2016}). En sentral konstruksjon er filtrasjoner av topologiske rom, spesifikt simplisielle komplekser.
+
+\begin{definisjon}\label{Def:Filtrasjon}
+    Gitt en partielt ordnet mengde $P$ er en filtrasjon en funktor $F: P\to \Top$ slik at hvis $p\leq p'$ så er $F(p)\subseteq F(p')$.
+\end{definisjon}
+En kan betrakte filtrasjoner av simplisielle komplekser ved å passere gjennom geometrisk realisering, underkategorien av simplisielle komplekser etter realisering kaller vi for $\Simp$ hentet fra \cite{blumberg2022}.
+Rips- og \Cech-filtrasjoner er to slike filtrasjoner ofte diskutert.
+
+\begin{definisjon}[Rips-filtrasjon]\label{Def:Rips}
+    Gitt et endelig metrisk rom $(X,d)$, da er Rips-komplekset i terskel $t\geq 0$
+    \[R_t(X) = \bset{\sigma\subseteq X}{d(x,y)\leq t\quad \text{for alle $x,y\in\sigma$}}.\]
+\end{definisjon}
+
+\begin{definisjon}[\Cech-filtrasjon]\label{Def:Cech}
+    Gitt et endelig metrisk rom $(X,d)$, da er \Cech-komplekset i terskel $t\geq 0$ gitt ved
+    \[\Check{C}_t(X) = \bset{\sigma\subseteq X}{\bigcap_{x\in\sigma}B(x,t)\neq\emptyset}.\]
+\end{definisjon}
+
+Slike filtrasjoner er stabile under små endringer i punktskyen (\cite{bauer2020}). Under større endringer som tillegging eller sletting av klynger og utliggere er Rips- og \Cech-filtrasjoner ikke like robuste.
+
+I doktorgradsavhandlingen \cite{sheehy} betrakter forfatter bifiltrasjoner i stedet for 1-parameter filtrasjoner. Disse bifiltrasjonene kaller forfatter originalt barysentrisk bifiltrasjon, igjennom denne oppgaven kaller vi den oppdeling-bifiltrasjon. I artikkelen \cite{blumberg2022} viser forfatter at denne type bifiltrasjon er robust mot klynger og utliggere.
+
+Det er dermed ønskelig å kunne bruke slike bifiltrasjoner i praksis, men beregningskompleksiteten er for stor. I denne oppgaven går vi igjennom forskjellige forenklinger av disse bifiltrasjonene.

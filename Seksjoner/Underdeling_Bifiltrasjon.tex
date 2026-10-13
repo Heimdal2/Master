@@ -1,0 +1,30 @@
+Vi starter med å definere den generelle konstruksjonen gitt i [\cite{sheehy}, §8.5]. Vi definerer filtrasjonen på en litt annen måte en originalt, men begge definisjonene gir samme resultat.
+
+\begin{definisjon}
+    En filtrasjonsfunksjon på et simplisielt kompleks $(V,K)$ er en funksjon $f:P_0(V)\to[0,\infty]$.
+\end{definisjon}
+
+\begin{definisjon}\label{def:oppdeling_Bifilt}
+    La $P$ være en partielt ordnet mengde og $F_\bullet: P\to\Simp$ en filtrasjon. Gitt en filtrasjonsfunksjon $f$ på $\colim F$ får vi en bifiltrasjon $\Bcal_\bullet^fF_\bullet:[0,\infty]^\op\times P\to\Simp$, gitt et par $(s,t)\in [0,\infty]^\op\times P$ lar vi $\Bcal_s^fF_t = \bset{\Sigma\subseteq F_t}{\text{$\Sigma$ er en kjede og $f(\sigma)\geq s$ for enhver $\sigma\in\Sigma$}}$.
+\end{definisjon}
+
+Hvis $f$ er kardinalitetsfunksjonen skriver vi gjerne bare $\Bcal K$ for et simplisielt kompleks eller filtrasjon $K$.
+
+oppdeling-Rips og -\Cech\, er spesielle tilfeller av definisjon \ref{def:oppdeling_Bifilt} der filtrasjonene vi bruker er Rips og \Cech\, hhv.
+
+En annen bifiltrasjon som er av interesse for samme grunner som oppdeling-bifiltrasjon er multicover-bifiltrasjonen
+
+\begin{definisjon}
+    Gitt et metrisk rom $(X,d)$ og en endelig delmengde $P\subseteq X$ er multicover-bifiltrasjonen for en radius $r\geq 0$ og heltal $k\geq 0$ gitt ved
+    \[\MC_{r,k}(P) = \bset{x\in X}{d(x,y)\leq r\quad\text{for minst $k$ antall $y\in P$}}\]
+    Dette gir en bifiltrasjon $\MC_{\bullet,\bullet}(P):\Rbb^{\geq 0}\times\Nbb^\op\to \Top$.
+\end{definisjon}
+
+For å kunne beregne varighetshomologien til en multicover-bifiltrasjon trenger vi en kombinatorisk versjon.
+
+\begin{teorem}[\cite{blumberg2022} teorem 3.3 (ii)]
+    oppdeling-\Cech\, og multicover-bifiltrasjon er svakt ekvivalente.
+\end{teorem}
+
+Dette resultatet gir en kombinatorisk modell til multicover-bifiltrasjon. Dette er også enda en grunn til å finne mindre tilnærminger for oppdeling-bifiltrasjoner.
+

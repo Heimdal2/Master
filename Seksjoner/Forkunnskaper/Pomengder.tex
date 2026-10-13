@@ -1,0 +1,105 @@
+\subsection{Partielt ordnede mengder}
+Partielt ordnede mengder er objekter som kommer opp stadig i topologisk dataanalyse. Filtrasjoner kan bli sitt på som funktorer fra partielt ordnede mengder til kategorien av topologiske rom (eller ofte underkategorien av realisering av simplisielle komplekser). Simplisielle komplekser er partielt ordnede mengder under inklusjon, et faktum som vil være av nytte av nytte gjennom oppgaven.
+
+\begin{definisjon}
+    En partielt ordnet mengde $(P,\leq)$ er et par hvor $P$ er en mengde og $\leq$ er en relasjon på $P$ slik at gitt elementer $a,b,c\in P$ holder følgende:
+    \begin{itemize}
+        \item Refleksiv: $a\leq a$
+        \item Transitiv: Hvis $a\leq b$ og $b\leq c$, så er $a\leq c$
+        \item Antisymmetrisk: Hvis $a\leq b$ og $b\leq a$ er $a=b$
+    \end{itemize}
+\end{definisjon}
+
+Ofte skriver vi bare $P$ i stedet for $(P,\leq)$. Vi sier at en partielt ordnet mengde $P$ er lineært ordnet eller totalt ordnet hvis vi også krever at $a\leq b$ eller $b\leq a$ for ethvert par $a,b\in P$.
+
+Partielt ordnede mengder kan anses som en kategori
+
+\begin{proposisjon}
+    La $P$ være en partielt ordnet mengde. Vi har en kategori $\Ccal$ med $\Ob(\Ccal) = P$ og gitt objekter $p,q\in\Ob(\Ccal)$ har vi én pil $p\to q$ hvis $p\leq q$. Komposisjon er gitt ved transitivitet.
+\end{proposisjon}
+\bevis{
+    Gitt et element $a\in\Ob(\Ccal)$ vet vi at ved refleksivitet at $a\leq a$, dermed eksisterer det en pil $a\to a$. En annen pil $a\to b$ korresponderer til at $a\leq b$ og vi har at $a\leq a$ dermed ved transitivitet får vi igjen at $a\leq b$ som korresponderer med den samme pilen $a\to b$. Dermed hvis vi komponerer pilen $a\to a$ med en annen pil $a\to b$ får vi tilbake pilen $a\to b$. På samme måte gir komposisjon av $c\to a$ med $a\to a$ tilbake $c\to a$. Dermed har vi for ethvert en identitetsmorfi.
+
+    Gitt piler $f: a\to b$, $g: b\to c$ og $h: c\to d$ må vi vise at $(h\circ g)\circ f = h\circ (g\circ f)$. Dette kommer av at det finnes maks én pil mellom objekter. Komposisjonen $h\circ g$ gir pilen $b\to d$ og gir komposisjonen $(h\circ g)\circ f$ pilen $a\to d$ dette er den eneste pilen mellom $a$ og $d$ og transitivitet hadde gitt samme for $h\circ (g\circ f)$.
+}
+
+\begin{definisjon}
+    En kjede i en partielt ordnet mengde er en delmengde som er lineært ordnet. En kjede $K$ i en partielt ordnet mengde $P$ er maksimalt hvis gitt en annen kjede $K'$ i $P$ slik at $K\subseteq K'$ så er $K'=K$.
+\end{definisjon}
+
+I følgende definisjon bruker vi "$a<b$" som i $a\leq b$ og $a\neq b$.
+\begin{definisjon}
+    La $P$ være en partielt ordnet mengde og la $p,q\in P$. Vi sier at $p$ dekker $q$ hvis $p < q$ og det ikke eksisterer en $r\in P$ slik at $p<r<q$. Vi skriver gjerne da $p\lessdot q$
+\end{definisjon}
+Det kategoriteoretiske perspektivet sier at pilen $f: p\to q$ kan bare skrives som komposisjonene $f\circ\id_p$ og $\id_q\circ f$.
+
+Et nyttig verktøy for å studere endelige partielt ordnede mengder er hassediagrammer.
+
+\begin{definisjon}
+    Gitt en partielt ordnet mengde $P$ lar vi hassediagrammet $H=(P,E)$ være en rettet graf med elementer i $P$ som noder og et par $(p,q)\in E$ hvis $p\lessdot q$.
+\end{definisjon}
+
+Hassediagrammer er spesielt nyttige når man ser etter kjeder
+
+Når vi tegner hassediagram er det konvensjon å ikke tegne piler, men heller orientere grafen slik at hvis $p\lessdot q$ så ligger noden $p$ under noden $q$ i diagrammet
+
+\begin{eksempel}
+    La $P = \{a,b,c,d\}$ med $a\leq b\leq d$ og $c\leq d$. Da er hassediagrammet som følger.
+    \[\begin{tikzcd}
+	& d & \\
+	b && c \\
+	& a
+	\arrow[no head, from=2-1, to=1-2]
+	\arrow[no head, from=2-3, to=1-2]
+	\arrow[no head, from=3-2, to=2-1]
+    \end{tikzcd}\]
+\end{eksempel}
+
+En partielt ordnet mengde gir også et simplisielt kompleks
+
+\begin{proposisjon}
+    Det eksisterer en funktor $\Ocal: \Poset\to\Simp$ som er definert på følgende måte
+    \begin{itemize}
+        \item På objekter: Gitt en partielt ordnet mengde $P$ er $\Ocal(P) := \bset{\{p_0,\dots,p_n\}\subseteq P}{\text{$\{p_0,\dots,p_n\}$ er en kjede}}$
+        \item På morfier: Gitt en ordensbevarende avbilding $f: P\to Q$ lar vi $\Ocal(f)(\{p_0,\dots,p_n\}) = \{f(p_0),\dots,f(p_n)\}$.
+    \end{itemize}
+\end{proposisjon}
+\bevis{
+    La $P$ være en partielt ordnet mengde og la $\{p_0,\dots,p_n\}$ være en kjede i $P$, da er $\Ocal(\id_P)(\{p_0,\dots,p_n\}) = \{p_0,\dots,p_n\}$ som gir samme resultat som $\id_{\Ocal(P)}(\{p_0,\dots,p_n\})$. Dermed er $\Ocal(\id_P) = \id_{\Ocal(P)}$.
+
+    La $f: P\to Q$ og $g: Q\to R$ være ordensbevarende avbildinger, vi viser at $\Ocal(g \circ f) = \Ocal(g) \circ \Ocal(f)$. La $\{p_0,\dots,p_n\}$ være en kjede i $P$ da er $\Ocal(g\circ f)(\{p_0,\dots,p_n\} = \{g\circ f(p_0),\dots,g\circ f(p_n)\} = \{g(f(p_0),\dots,g(f(p_n))\}$ og $\{g(f(p_0)),\dots,g(f(p_n))\}=\Ocal(g)(\{f(p_0),\dots,f(p_n)\}) = \Ocal(g)(\Ocal(f)(\{p_0,\dots,p_n\}))$ som gir $\Ocal(g\circ f)(\{p_0,\dots,p_n\})=\Ocal(g)\circ\Ocal(f)(\{p_0,\dots,p_n\})$.
+}
+
+Vi kaller $\Ocal(P)$ ordenskomplekset til en partielt ordnet mengde $P$.
+
+\begin{proposisjon}
+    Ordenskomplekset er en full og trofast funktor.
+\end{proposisjon}
+\bevis{
+    La $P$ og $Q$ være partielt ordnede mengder. Vi viser at avbildingen $\Ocal_{P,Q}: \Hom_\Poset(P,Q)\to \Hom_\Simp(\Ocal(P),\Ocal(Q))$ gitt ved $f\mapsto \Ocal(f)$ er bijektiv. Vi starter med surjektivitet.
+
+    La $f: \Ocal(P)\to\Ocal(Q)$ være en simplisiell avbilding. Fra definisjon \ref{Def:SimpAvb} er $f$ en funksjon $f: P\to Q$ slik at gitt en kjede $\{p_0,\dots,p_n\}$ i $P$ er $\{f(p_0),\dots,f(p_n)\}$ en kjede. Spesielt har vi at gitt en kjede $\{p_0,p_1\}$ som korresponderer til relasjonen $p_0\leq p_1$ så er $\{f(p_0),f(p_1)\}$ en kjede, altså er $f(p_0)\leq f(p_1)$. Dermed er funksjonen $f:P\to Q$ ordensbevarende altså $f\in\Hom_\Poset(P,Q)$. Dermed er $\Ocal_{P,Q}$ surjektiv.
+
+    La $f,g: P\to Q$ være ordensbevarende avbildinger slik at $f\neq g$. Hvis vi antar at $f(p)\neq g(p)$, da har vi 
+    $\Ocal(f)(\{p\}) = \{f(p)\}$ og $\Ocal(g)(\{p\}) = \{g(p)\}$, dermed er $\Ocal(f)\neq \Ocal(g)$. Altså er $\Ocal_{P,Q}$ injektiv.
+}
+
+På grunn av dette resultatet er det ofte bare $f$ i stedet for $\Ocal(f)$ for en ordensbevarende avbilding.
+
+En kan anse et simplisielt kompleks $K$ som en partielt ordnet mengde under inklusjon. Ordenskomplekset $\Ocal(K)$ er da kalt den barysentriske oppdelingen og skrives $\bsd K$.
+\begin{figure}[h]
+    \centering
+    \begin{minipage}[t]{.46\textwidth}
+        \centering
+        \input{Seksjoner/Tikz/FigPosetSimpKomp}
+        \caption{Et enkelt eksempel på et simplisielt kompleks}
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{.46\textwidth}
+        \centering
+        \input{Seksjoner/Tikz/FigPosetSimpBary}
+        \caption{Dets barysentriske underdeling. Midtpunktet
+        i trekanten korresponderer til $0$-simplekset
+        $\{a,b,c\}$.}
+    \end{minipage}
+\end{figure}
+\FloatBarrier

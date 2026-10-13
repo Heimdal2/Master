@@ -1,0 +1,263 @@
+\subsection{Nyttige Kategorier}
+Vi går raskt i gjennom en liste med kategorier som vi kommer til
+å bruke og noen resultater og funktorer mellom noen av disse
+kategoriene. 
+
+\subsubsection{Simplisielle komplekser}
+Kategorien av (abstrakte) simplisielle komplekser skrevet $\Simp$
+har simplisielle komplekser som objekter og morfiene $f: (V_K,K)\to (V_L,L)$
+er gitt som mengdefunksjoner $f: V_K\to V_L$ slik at gitt et
+simpleks $\sigma\in K$ så er bildet $f(\sigma)\in L$. Vi har to
+funktorer fra $\Simp$ som vil komme av nytte. 
+
+Den første funktoren er funktoren som tar et simplisielt kompleks
+til den partielt ordnede mengden $(K,\subseteq)$, vi kommer ikke
+til å bruke denne funktoren eksplisitt, men heller skrive "det
+simplisielle komplekset $K$ eller "den partielt ordnede mengden
+$K$".
+
+Den andre funktoren som er nødvendig er den geometriske
+realiseringen av et simplisielt kompleks $|\cdot|:
+\Simp\to\Top$. Denne funktoren vil være nødvendig for å kunne si
+om to komplekser er homotopiekvivalente eller om realiseringen til
+to simplisielle avbildinger er homotope, altså at de induserer
+samme homomorfi på homologi.
+
+Det finnes mange måter å definere den geometriske realiseringen
+til et simplisielt kompleks, alle gir homeomorfe rom. Selve
+konstruksjonen er ikke det viktigste, men vi trenger en måte å gå
+fra kombinatoriske objekter til topologiske rom. Her er en
+definisjon på den geometriske realiseringen til et simplisielt
+kompleks.
+
+%% Finnes mange definisjoner, kanskje endre til en uten total orden?%%
+\begin{definisjon}
+  La $K$ være et simplisielt kompleks og velg en total orden på hjørnemengden og $\sigma\in K$ et
+  $n$-simpleks, lar vi
+  \[\Delta^\sigma = \bset{(t_v)_\{v\in\sigma}\in\Rbb^\sigma = 1,\quad\text{for enhver $v\in\sigma$ er $t_v$}.\]
+  hvor $\Rbb^\sigma
+  = \bset{(x_v)_{v\in\sigma}}{x\in\Rbb}\cong\Rbb^{n+1}$. Da får
+  $\Delta^\sigma$ underromstopologien fra $\Rbb^\sigma$. Vi
+  skriver $\intT\Delta^\sigma$ for
+  $\Delta^\sigma-\partial\Delta^\sigma$.
+\end{definisjon}
+
+\begin{bemerk}
+  Hvis vi har to simplekser $\sigma,\tau\in K$ i et simplisielt
+  kompleks $K$ med totalt ordnet hjørnemengde slik at
+  $\sigma\subseteq \tau$, har vi en inklusjonsavbilding
+  $i_{\sigma,\tau}: \Delta^\sigma\to\Delta^\tau$ gitt ved å sende
+  tuppelen $(t_v)_{v\in\sigma}$ til tuppelen $(s_w)_{w\in\tau}$
+  hvor $s_w = t_w$ hvis $w\in\sigma$ og $s_w = 0$ ellers.
+\end{bemerk}
+
+\begin{definisjon}
+  La $K$ være et simplisielt kompleks og la hjørnemengden $V_K$
+  dens ha en total orden $v_1\leq\dots\leq v_n$, da er den geometriske
+  realiseringen $|K|$ gitt som den disjunkte unionen
+  \[|K| = \bp{\coprod_{\sigma\in K}\intT\Delta^\sigma}/\sim.\]
+  Gitt $x\in\Delta^\sigma$ og $y\in\Delta^\tau$ med
+  $\sigma\subseteq\tau$, da er $x\sim y$ hvis $i_{\sigma,\tau}(x)
+  = y$.
+\end{definisjon}
+
+Det hender at vi sier at simplisielle komplekser er
+"homotopiekvivalente" eller sjeldnere "homeomorfe", da er det
+deres geometrisk realisering, også kalt bare realisering, vi
+mener. Det kan være fint å vite gitt at f.eks. et simplisielt
+kompleks er ikke isomorf til dens barysentrisk oppdeling, men
+realiseringen deres er homeomorfe.
+
+\subsubsection{Partielt ordnede mengder}
+Partielt ordnede mengder har morfier som bevarer orden kalt
+ordensbevarende avbildinger, altså gitt pomengder $P$ og $Q$, da
+tilfredstiller en ordensbevarende avbilding $f: P\to Q$ at hvis
+$p\leq q$ så er $f(p)\leq f(q)$. Alle pomengder kan også forstås
+som en kategori i seg selv, dette vil være et nyttig faktum når vi
+definerer filtrasjoner som er funktorer fra en pomengde
+(definisjon \ref{Def:Filtrasjon}). Vi kaller kategorien av partielt
+ordnede mengder for $\Poset$.
+
+En funktor som vil bli brukt ofte i denne avhandlingen er
+ordenskompleksfunktoren $\Ocal:\Poset\to\Simp$.
+
+\begin{definisjon}
+  Ordenskompleksfunktoren $\Ocal:\Poset\to\Simp$ er definert som
+  følger på objekter: La $P$ være en pomengde, da er
+  \[\Ocal(P) = \bset{c=\{p_0,\dots,p_n\}\subseteq P}{\text{$c$ er
+  en kjede}}.\]
+  så et $n$-simpleks i $\Ocal(P)$ korresponderer da med en kjede
+  av lengde $n+1$. For en ordensbevarende avbilding $f: P\to Q$ er
+  $\Ocal(f): \Ocal(P)\to \Ocal(Q)$ gitt ved bildet $\sigma\mapsto
+  f(\sigma)$.
+\end{definisjon}
+
+Vi sier at $\Ocal(P)$ er ordenskomplekset til en pomengde $P$.
+
+Videre kommer vi helst ikke til å skrive $\Ocal(f)$ for
+ordensbevarende funksjoner og i stedet bare skrive $f$. Dette
+kommer av følgende faktum.
+
+\begin{proposisjon}
+  Funktoren $\Ocal:\Poset\to\Simp$ er full og trofast.
+\end{proposisjon}
+\bevis{
+  La $P$ og $Q$ være partielt ordnede mengder. Vi viser at
+  avbildingen $\Ocal_{P,Q}: \Hom_\Poset(P,Q)\to
+  \Hom_\Simp(\Ocal(P),\Ocal(Q))$ gitt ved $f\mapsto \Ocal(f)$ er
+  bijektiv. Vi starter med surjektivitet.
+
+  La $f: \Ocal(P)\to\Ocal(Q)$ være en simplisiell avbilding. Fra
+  definisjon \ref{Def:SimpAvb} er $f$ en funksjon $f: P\to Q$ slik
+  at gitt en kjede $\{p_0,\dots,p_n\}$ i $P$ er
+  $\{f(p_0),\dots,f(p_n)\}$ en kjede. Spesielt har vi at gitt en
+  kjede $\{p_0,p_1\}$ som korresponderer til relasjonen $p_0\leq
+  p_1$ så er $\{f(p_0),f(p_1)\}$ en kjede, altså er $f(p_0)\leq
+  f(p_1)$. Dermed er funksjonen $f:P\to Q$ ordensbevarende altså
+  $f\in\Hom_\Poset(P,Q)$. Dermed er $\Ocal_{P,Q}$ surjektiv. 
+
+  La $f,g: P\to Q$ være ordensbevarende avbildinger slik at $f\neq
+  g$. Hvis vi antar at $f(p)\neq g(p)$, da har vi $\Ocal(f)(\{p\})
+  = \{f(p)\}$ og $\Ocal(g)(\{p\}) = \{g(p)\}$, dermed er
+  $\Ocal(f)\neq \Ocal(g)$. Altså er $\Ocal_{P,Q}$ injektiv.
+}
+
+Ordenskomplekset til pomengden assosiert med et simplisielt
+kompleks $K$ deler opp $K$ til "mindre" simplekser. Vi gir
+ordenskomplekset til $K$ et eget navn, altså den barysentriske
+oppdelingen av $K$ og skriver gjerne $\bsd K$ i stedet.
+
+\subsubsection{Simplisielle mengder}
+I denne seksjonen definerer vi simplisielle mengder. Vi trenger
+simplisielle mengder helst fordi de kommer opp i neste seksjon
+(seksjon \ref{Sssek:SimpBerikKat}).
+
+Vi starter med en kategori som er sentral for simplisielle
+mengder.
+
+\begin{definisjon}
+  Den simplisielle kategorien $\Delta$ har endelige totalt ordnede
+  mengder ofte skrevet $[n] = \{0,\dots,n\}$ (alle andre endelige
+  totalt ordnede mengder er isomorfe til $[n]$ for en $n\in\Nbb$)
+  og ordensbevarende avbildinger som morfier.
+\end{definisjon}
+
+Vi har to viktige morfier i $\Delta$: $\delta_n^i: [n-1]\to [n]$
+for $0\leq i\leq n$ som sender $j\mapsto j$ for $j<i$ og $j\mapsto
+j+1$ for $j\geq i$. Den andre morfien er $\sigma_n^i: [n]\to [n-1]$
+som sender $j\mapsto j$ for $j<i$ og $j-1$ for $j\geq i$. Disse
+avbildingene kalles fjes- og degenerasjonsavbildingene hhv.
+
+\begin{definisjon}
+  En simplisiell mengde er en funktor på formen
+  $\Delta^\op\to\Set$. Kategorien av simplisielle mengder $\sSet$
+  har simplisielle mengder som objekter og naturlige
+  transformasjoner som morfier.
+\end{definisjon}
+
+Morfiene $\delta^i$ og $\sigma^i$ induserer naturlige
+transformasjoner som vi ofte kaller $d_i$ og $s_i$ hhv. Vi kan
+tenke på $d_i: S_n\to S_{n-1}$ som å plukke ut det $i$-te fjeset
+i et simpleks og $s_i: S_{n-1}\to S_n$ er for de degenererte
+simpleksene i $S_\bullet$.
+
+Simplisielle mengder er gode til å lage topologiske rom gitt at
+de, akkuratt som simplisielle komplekser, har en geometrisk
+realiseringsfunktor. Alle simplisielle komplekser kan gjøres om
+til en simplisiell mengde og realiseringen av komplekset og den
+simplisielle mengden vil være homeomorfe.
+
+\begin{eksempel}
+  Det letteste eksempelet på en simplisiell mengde er
+  $n$-simplekset
+  \[\Delta^n = \Hom_\Delta(-,[n])\]
+  De degenererte simpleksene er avbildingene $f: [m]\to [n]$ som
+  ikke er injektive.
+\end{eksempel}
+
+Den geometriske realiseringen oppfører seg også bedre for
+simplisielle mengder enn for simplisielle komplekser siden den
+bevarer kogrenser. Dette er ikke alltid sant i kategorien av
+simplisielle komplekser.
+
+\begin{definisjon}
+  La $S_\bullet$ være en simplisiell mengde, da er mengden av
+  sammenhengende komponenter til $\pi_0S_\bullet$ av $S_\bullet$
+  gitt som koforlikeren
+  \[\begin{tikzcd}
+	{S_1} && {S_0} && {\pi_0S_\bullet}
+	\arrow["{d_0}"', from=1-1, to=1-3]
+	\arrow["{d_1}", shift left, from=1-1, to=1-3]
+	\arrow[from=1-3, to=1-5]
+\end{tikzcd}\]
+\end{definisjon}
+
+I denne avhandlingen bruker vi simplisielle mengder fordi gir en
+god måte å definere homotopi utenfor bare kategorien av
+topologiske rom. Vi kan berike noen kategorier i $\sSet$.
+
+\subsubsection{Simplisielt berikede kategorier}\label{Sssek:SimpBerikKat}
+Denne avhandlingen handler om tilnærminger av visse filtrasjoner
+som e vanskelig å beregne i praksis. Dette gjør vi via
+homotopi innflettinger (se rett under definisjon
+\ref{Def:Innfletting} for definisjonen på homotopi innfletting).
+Vanlige kategorier har ikke nok struktur for å ha en form for
+homotopi. Derfor må vi betrakte simplisielt berikede kategorier.
+
+\begin{definisjon}
+  En simplisielt beriket kategori $\Ccal$ inneholder følgende
+  data:
+  \begin{itemize}
+    \item En samling $\Ob(\Ccal)$ kalt dens objekter
+    \item For ethvert par av objekter $X,Y\Ob(\Ccal)$ en
+      simplisiell mengde $\Hom_\Ccal(X,Y)_\bullet$.
+    \item For en trippel $X,Y,Z\in\Ob(\Ccal)$ en naturlig
+      transformasjon $\circ: \Hom_\Ccal(Y,Z)_\bullet\times
+      \Hom_\Ccal(X,Y)_\bullet\to\Hom_\Ccal(X,Z)_\bullet$. Vi
+      skriver gjerne $(g,f)\mapsto g\circ f$.
+    \item For ethvert objekt $X$ er det et $0$-simpleks
+      $\id_X\in\Hom_\Ccal(X,X)_0$.
+  \end{itemize}
+  Med denne dataen kommer også en god del aksiomer om, spesielt
+  forskjellige egenskaper til $\circ$, men disse er fullstendig
+  analoge til aksiomene for kategorier.
+\end{definisjon}
+
+Gitt objekter $X$ og $Y$ i en simplisielt beriket kategori
+$\Ccal$, kaller vi et element $f\in\Hom_\Ccal(X,Y)_0$ for en morfi
+og et element $h\in\Hom_\Ccal(X,Y)_1$ for en homotopi. Videre har
+vi homotopier av homotopier osv.
+
+\begin{eksempel}\label{Eks:SimpBerTop}
+  Vi kan berike kategorien $\Top$ av topologiske rom på følgende
+  måte: Gitt to topologiske rom $X,Y\in\Top$ og en $n\in\Nbb$ så
+  er
+  \[\Hom_{\Top_\Delta}(X,Y)_n = \Hom_\Top(X\times\Delta^n,Y)\]
+  Gitt rom $X$, $Y$ og $Z$ med kontinuerlige avbildinger $f:
+  X\times\Delta^n\to Y$ og $g:Y\times\Delta^n\to Z$ kan vi
+  komponere dem som følger
+  \[g\circ_{\Top_\Delta} f:
+  X\times\Delta^n\xto{f\times\id_\Delta^n}Y\times\Delta^n\xto{g} Z\]
+  Denne berikningen gir den vanlige definisjonen på homotopi
+  mellom kontinuerlige funksjoner.
+\end{eksempel}
+
+\begin{definisjon}
+  La $\Ccal$ være en simplisielt beriket kategori, da er
+  homotopikategorien $\Ho(\Ccal)$ til $\Ccal$ en ordinær kategori med de samme
+  objektene som i $\Ccal$ og gitt to objekter $X$ og $Y$
+  i $\Ho(\Ccal)$ er $\Hom_{\Ho(\Ccal)}(X,Y) = \pi_0\Hom_\Ccal(X,Y)$
+\end{definisjon}
+
+I eksempel \ref{Eks:SimpBerTop} ville homotopikategorien
+$\Ho\Top_\Delta$ inneholde topologiske rom som objekter. For to
+rom $X$ og $Y$ er $\Hom_{\Ho\Top_\Delta}(X,Y)
+= \pi_0(\Hom_{\Top_\Delta}(X,Y))$. To morfier
+$\bar{f},\bar{g}\in\Hom_{\Ho\Top_\Delta}(X,Y)$ er like hvis gitt
+representative $0$-simplekser $f,g: X\times\Delta^0\to Y$
+eksisterer det et $1$-simpleks $h: X\times\Delta^1\to Y$ slik at
+$d_0(h) = f$ og $d_1(h) = g$. Avbildingene $d_0, d_1:
+\Hom_{\Top_\Delta}(X,Y)_1\to\Hom_{\Top_\Delta}(X,Y)_0$ gir
+endepunktene i $\Delta^1$. Dermed er morfiene $\bar{f} = \bar{g}$
+nøyaktig når deres representative funksjoner $f,g: X\to Y$ er
+homotope i den klassiske topologiske forstanden.

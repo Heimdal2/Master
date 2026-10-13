@@ -1,0 +1,24 @@
+\subsection{Sparsom Multicover Bifiltrasjon}
+I \cite{alonso2025} introduserer forfatter en sparsom tilnærming til multicover bifiltrasjonen.
+
+Vi starter med å definere persistens-nett. Følgende definisjon er
+direkte tatt fra \cite{alonso2025}.
+
+\begin{definisjon}
+    La $(X,d)$ være et endelig metrisk rom. En delmengde $S\subseteq X$ er
+    et $r$-nett for en radius $r\geq 0$ hvis følgende holder:
+    \begin{itemize}
+        \item[(1)] $S$ er en $r$-overdekking: For enhver $x\in
+          X-S$ er det en $a\in S$ slik at $d(x,s)<r$.
+        \item[(2)] $S$ er en $r$-pakking: For ethvert par $a,b\in
+          S$ har vi $d(a,b)\geq r$.
+    \end{itemize}
+\end{definisjon}
+
+Fra et $r$-nett får vi da et persistens-nett $\Scal$ av et endelig
+metrisk rom $(X,d)$ som er en samling $\Scal
+= \{\Scal(r)\}_{r\in[0,\infty]}$ hvor $\Scal(r)$ er et $r$-nett
+for en $r\geq 0$ slik at gitt $r'\geq r$ så er $\Scal(r')\subseteq
+\Scal(r)$. Gitt en $x\in X$ er innføringsradiusen
+$\ins(x)\in[0,\infty]$ gitt ved $\ins(x)
+= \sup\bset{r\in[0,\infty]}{x\in\Scal(r)}$
