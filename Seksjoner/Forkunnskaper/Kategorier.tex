@@ -34,7 +34,9 @@ kompleks.
 \begin{definisjon}
   La $K$ være et simplisielt kompleks og velg en total orden på hjørnemengden og $\sigma\in K$ et
   $n$-simpleks, lar vi
-  \[\Delta^\sigma = \bset{(t_v)_\{v\in\sigma}\in\Rbb^\sigma = 1,\quad\text{for enhver $v\in\sigma$ er $t_v$}.\]
+  \[\Delta^\sigma
+  = \bset{(t_v)_{v\in\sigma}\in\Rbb^\sigma}{\sum_{v\in\sigma}t_v
+  = 1,\quad\text{for enhver $v\in\sigma$ er $t_v$}}.\]
   hvor $\Rbb^\sigma
   = \bset{(x_v)_{v\in\sigma}}{x\in\Rbb}\cong\Rbb^{n+1}$. Da får
   $\Delta^\sigma$ underromstopologien fra $\Rbb^\sigma$. Vi
@@ -84,7 +86,7 @@ ordenskompleksfunktoren $\Ocal:\Poset\to\Simp$.
 \begin{definisjon}
   Ordenskompleksfunktoren $\Ocal:\Poset\to\Simp$ er definert som
   følger på objekter: La $P$ være en pomengde, da er
-  \[\Ocal(P) = \bset{c=\{p_0,\dots,p_n\}\subseteq P}{\text{$c$ er
+  \[\Ocal(P) = \bset{T\subseteq P}{\text{$T$ er
   en kjede}}.\]
   så et $n$-simpleks i $\Ocal(P)$ korresponderer da med en kjede
   av lengde $n+1$. For en ordensbevarende avbilding $f: P\to Q$ er
